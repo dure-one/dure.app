@@ -55,12 +55,9 @@ theme_config:
   nav:
     Home: /
     Docs: /docs
-    Readme: /readme
   sidebar:
     - Home:
       - Home: []
-    - Readme:
-      - Readme: []
 
 # gitHub pages deployment(gh-pages.publish) settings # https://github.com/new
 # 1. Create a GitHub repository
@@ -98,15 +95,9 @@ locales:
           link: "/"
         - text: "문서"
           link: "/docs"
-        - text: "리드미"
-          link: "/readme.ko"
       sidebar:
         "/":
           - title: "홈"
-            collapsed: false
-            items: []
-        "/readme.ko":
-          - title: "리드미"
             collapsed: false
             items: []
 

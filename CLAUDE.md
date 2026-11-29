@@ -1,372 +1,190 @@
-# CLAUDE.md - Dure.app Documentation Site
+# MDX Sitegen Solidbase
 
-## Project Overview
+## Purpose
+Static site generator converting MDX/Markdown to SolidJS website. GitHub Action or local CLI builds themed documentation sites for GitHub Pages, Cloudflare Pages, Firebase.
 
-**Purpose:** Documentation site for the Dure service ecosystem  
-**Tech Stack:** VitePress 2.0, TypeScript, Markdown  
-**Languages:** Korean (primary), English (translation)  
-**Deployment:** GitHub Pages via `.github/workflows/deploy.yml`
-
-This site documents 5 services in the Dure ecosystem using a hub-and-spoke architecture with the Directory Service as the central hub.
+## Stack
+- **Framework**: SolidJS 1.9 + SolidStart 1.1
+- **Build**: Vinxi 0.5 → Nitro prerender → Static HTML/JS
+- **Theme**: Solidbase 0.2 (Kobalte)
+- **Content**: MDX/Markdown in `src/routes/*.mdx`
+- **Config**: `_config.yml` (site metadata, theme, deployment)
 
 ## Architecture
 
-### Service Ecosystem (Hub-and-Spoke)
-
-**Central hub:** Dure.one Directory Service
-
-**Connected services:**
-- **Merchant Tools:** Installer, Responder
-- **Guest Tools:** Sijang
-- **Meta:** dure.app (this documentation site)
-
-### Information Architecture
-
+### Build Flow
 ```
-docs/
-├── .vitepress/
-│   ├── config.mts           # VitePress configuration
-│   └── plugins/
-│       └── copy-readme.js   # README copy plugin
-├── index.md                 # Home page (Korean)
-├── directory.md             # Directory Service (Korean)
-├── merchant/
-│   ├── installer.md         # Dure-Installer (Korean)
-│   └── responder.md         # Dure-Responder (Korean)
-├── guest/
-│   └── sijang.md            # Dure-Sijang (Korean)
-└── en/                      # English translations (mirrors Korean structure)
-    ├── index.md
-    ├── directory.md
-    ├── merchant/
-    │   ├── installer.md
-    │   └── responder.md
-    └── guest/
-        └── sijang.md
+_config.yml → app.config.ts → Vinxi build → Nitro prerender → .output/public
+                ↓
+        Downloads theme from theme_upstream
+                ↓
+        Copies MDX files to src/routes/
+                ↓
+        SolidJS renders static HTML
 ```
 
-## Development Setup
+### Key Files
+- `_config.yml` - Site config, deployment targets, theme settings
+- `app.config.ts` - Vinxi/Vite/Nitro config, theme wrapper, route discovery
+- `src/routes/*.mdx` - Auto-discovered content files (slug = filename)
+- `src/app.tsx` - Root component, imports global styles
+- `src/entry-server.tsx` - SSR entry, HTML shell
+- `src/entry-client.tsx` - Hydration entry
 
-### Prerequisites
-- Node.js 18 or higher
-- npm or pnpm
+### Route Discovery
+- Files in `src/routes/` auto-become routes
+- Front matter parsed for metadata (title, description, order)
+- Sidebar config in `_config.yml` overrides auto-discovery
+
+## Commands
 
 ### Local Development
-
 ```bash
-# Install dependencies
-npm install
-
-# Start development server
-npm run docs:dev
-
-# Visit http://localhost:5173
+npm run dev              # Dev server at localhost:3000
+npm run build            # Build to .output/public
+npm run start            # Preview production build
+npx serve .output/public # Static file server
 ```
 
-### Build and Preview
-
+### Remote Build (GitHub Action)
 ```bash
-# Build for production
-npm run docs:build
-
-# Preview production build
-npm run docs:preview
+npx github:nikescar/mdx-sitegen-solidbase  # Downloads theme, builds, deploys
 ```
 
-## Content Guidelines
+### Manual Build with Theme
+```bash
+# Download theme
+wget -q https://github.com/nikescar/mdx-sitegen-solidbase/archive/refs/heads/main.tar.gz -O main.tar.gz
+mkdir -p .solidbase
+tar -xzf main.tar.gz --strip-components=1 -C .solidbase
 
-### Brief Overviews Only
-
-All service pages are **brief overviews** (1-2 paragraphs) with links to external service sites. This is not comprehensive documentation.
-
-### Korean-First Approach
-
-1. Write or edit the Korean version first
-2. Translate to English and place under `/en/` with identical structure
-3. All Korean pages MUST have English equivalents
-
-### Maintain Mirroring
-
-```
-docs/merchant/installer.md  →  docs/en/merchant/installer.md
-docs/guest/sijang.md        →  docs/en/guest/sijang.md
-docs/directory.md           →  docs/en/directory.md
+# Run build script
+cd .solidbase
+bash ghworkflow.sh --src-path ../
 ```
 
-### External Link Styling
+## Deployment Targets
 
-Use `{.external}` class for links to external services:
+Configure via `_config.yml`:
 
-```markdown
-[installer.dure.app 방문하기](https://installer.dure.app){.external}
+### GitHub Pages
+```yaml
+deployment:
+  provider: 'github-page'
+  github_token: ${{ secrets.GITHUB_TOKEN }}
+  github_repo: 'user/repo'
 ```
 
-## File Naming Conventions
+### Cloudflare Pages
+```yaml
+deployment:
+  provider: 'cloudflare-pages'
+  project: 'project-name'
+  account_id: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+  cloudflare_pages_token: ${{ secrets.CLOUDFLARE_PAGES_TOKEN }}
+```
 
-- **Lowercase, hyphenated:** `merchant/installer.md`
-- **Mirror structure:** `docs/merchant/` → `docs/en/merchant/`
-- **No spaces:** Use hyphens instead
+### Firebase
+```yaml
+deployment:
+  provider: 'firebase'
+  project: 'project-id'
+  service_account_key_text: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_KEY }}
+```
 
-## Frontmatter Template
+## Conventions
 
-Basic page frontmatter (optional):
-
+### MDX Front Matter
 ```yaml
 ---
-title: Service Name
-description: Brief description for SEO
+title: Page Title
+description: Page description for SEO
+order: 1
 ---
 ```
 
-Home page uses `layout: home` frontmatter for VitePress home layout.
-
-## Navigation Updates
-
-### Adding a New Service
-
-**Step 1:** Create Korean markdown file in appropriate category folder
-
-```bash
-# Example: new merchant tool
-touch docs/merchant/new-tool.md
+### Theme Config Structure
+```yaml
+theme_config:
+  social_links:
+    gitHub: 'https://github.com/user/repo'
+  nav:
+    Docs: /docs
+    Guide: /guide
+  sidebar:
+    - Docs:
+      - Guide:
+          "Getting Started": /getting-started
+          Features: /features
 ```
 
-**Step 2:** Create English translation under `/en/`
-
-```bash
-touch docs/en/merchant/new-tool.md
+### File Organization
 ```
-
-**Step 3:** Update `docs/.vitepress/config.mts`
-
-Add to both `locales.root.themeConfig.nav` and `locales.en.themeConfig.nav`:
-
-```typescript
-// Korean nav
-{ text: 'New Tool', link: '/merchant/new-tool' }
-
-// English nav
-{ text: 'New Tool', link: '/en/merchant/new-tool' }
-```
-
-Add to both `locales.root.themeConfig.sidebar` and `locales.en.themeConfig.sidebar`:
-
-```typescript
-// Under appropriate category (Merchant/Guest)
-{ text: 'New Tool', link: '/merchant/new-tool' }  // Korean
-{ text: 'New Tool', link: '/en/merchant/new-tool' }  // English
-```
-
-**Step 4:** Maintain categorization (Directory / Merchant Tools / Guest Tools)
-
-### Updating Service Description
-
-1. Edit `docs/[category]/[service-name].md` (Korean)
-2. Edit `docs/en/[category]/[service-name].md` (English)
-3. No config changes needed
-
-### Changing Navigation Structure
-
-1. Edit `docs/.vitepress/config.mts`
-2. Update both `locales.root` and `locales.en`
-3. Test locally with `npm run docs:dev`
-
-## VitePress Configuration
-
-**Location:** `docs/.vitepress/config.mts`
-
-**Key sections:**
-
-- `title` — Site title
-- `description` — Site description
-- `locales.root` — Korean (default locale)
-- `locales.en` — English translation
-- `themeConfig.nav` — Top navigation bar
-- `themeConfig.sidebar` — Left sidebar (categorized)
-
-**Plugins enabled:**
-
-- Mermaid diagrams
-- PlantUML
-- Tabs
-- Video (artplayer, YouTube, Bilibili, AcFun)
-- PDF embedding
-- QR codes
-- Steps
-- Collapse sections
-- Mark/highlight text
-
-**Do not modify plugin configuration** unless absolutely necessary. All plugins are already configured and working.
-
-## Deployment
-
-**Platform:** GitHub Pages  
-**Workflow:** `.github/workflows/deploy.yml` (auto-deploys on push to main branch)  
-**URL:** https://[username].github.io/dure.app/ (or custom domain if configured)
-
-### Manual Deployment
-
-```bash
-# Build static site
-npm run docs:build
-
-# Output directory
-ls -la docs/.vitepress/dist/
-
-# Deploy dist/ to your hosting provider
+src/routes/
+  index.mdx           # Homepage
+  getting-started.md  # Route: /getting-started
+  docs/
+    features.mdx      # Route: /docs/features
 ```
 
 ## Common Tasks
 
-### Add a New Service
+### Add New Page
+1. Create `src/routes/page-name.mdx`
+2. Add front matter (title, description)
+3. Update `_config.yml` sidebar if needed
+4. Build and preview
 
-```bash
-# 1. Create Korean page
-cat > docs/merchant/new-service.md <<'EOF'
-# New Service
+### Change Theme
+1. Update `theme_upstream` in `_config.yml`
+2. Rebuild (downloads new theme)
 
-Brief description in Korean.
+### Fix Build Errors
+- Check Node version (requires >=22)
+- Validate `_config.yml` with `npm run validate:yaml`
+- Review front matter syntax in MDX files
+- Clear build cache: `npm run clean`
 
-## 주요 기능
+### Debug Deployment
+- GitHub Pages: Check `.github/workflows/vite.docs.yml` permissions
+- Cloudflare: Verify `CLOUDFLARE_ACCOUNT_ID` and `CLOUDFLARE_PAGES_TOKEN` secrets
+- Firebase: Verify service account key base64 encoding
 
-- Feature 1
-- Feature 2
+## CI/CD
 
-## 연결된 서비스
+### GitHub Actions Workflow
+`.github/workflows/vite.docs.yml`:
+1. Checkout repo
+2. Download theme from `theme_upstream`
+3. Run `ghworkflow.sh --src-path ../`
+4. Script builds and deploys based on `_config.yml`
 
-- [Dure.one 디렉토리](/directory)
-
-[new-service.dure.app 방문하기](https://new-service.dure.app){.external}
-EOF
-
-# 2. Create English page
-cat > docs/en/merchant/new-service.md <<'EOF'
-# New Service
-
-Brief description in English.
-
-## Key Features
-
-- Feature 1
-- Feature 2
-
-## Connected Services
-
-- [Dure.one Directory](/en/directory)
-
-[Visit new-service.dure.app](https://new-service.dure.app){.external}
-EOF
-
-# 3. Update config.mts nav and sidebar (both locales)
-# 4. Test locally: npm run docs:dev
-# 5. Commit changes
-```
-
-### Update Service Description
-
-```bash
-# 1. Edit Korean version
-vim docs/merchant/installer.md
-
-# 2. Edit English version
-vim docs/en/merchant/installer.md
-
-# 3. Test locally
-npm run docs:dev
-
-# 4. Commit changes
-git add docs/merchant/installer.md docs/en/merchant/installer.md
-git commit -m "docs: update Installer service description"
-```
-
-### Change Navigation Structure
-
-```bash
-# 1. Edit config
-vim docs/.vitepress/config.mts
-
-# 2. Update both locales.root and locales.en
-# 3. Test locally
-npm run docs:dev
-
-# 4. Commit changes
-git add docs/.vitepress/config.mts
-git commit -m "feat: update navigation structure"
-```
-
-## Style Guide
-
-### Tone
-
-- **Korean:** Formal but approachable (존댓말)
-- **English:** Professional and straightforward
-- **Both:** Clear, concise, helpful
-
-### Korean Formality
-
-Use polite form (존댓말) for all Korean content:
-- ✅ "설정할 수 있습니다"
-- ❌ "설정할 수 있어"
-
-### Emoji Usage
-
-Use emojis for visual hierarchy in navigation and headings:
-
-- 📚 — Directory/Services
-- 🏪 — Merchant Tools
-- 👥 — Guest/Customer Tools
-- 🌐 — Web/Online
-- 🛒 — Shopping/Commerce
-- 📱 — Multi-channel/Mobile
-- ⚡ — Fast/Quick
-- 🔧 — Configuration/Setup
-
-Do not overuse emojis in body text.
-
-## External References
-
-- **VitePress documentation:** https://vitepress.dev/
-- **VitePress configuration:** https://vitepress.dev/reference/site-config
-- **VitePress theme:** https://vitepress.dev/reference/default-theme-config
-- **Dure.one:** https://dure.one
-- **myCart:** https://github.com/shurco/mycart
+### Required Secrets
+- `GITHUB_TOKEN` (auto-provided)
+- `CLOUDFLARE_ACCOUNT_ID` (Cloudflare dashboard)
+- `CLOUDFLARE_PAGES_TOKEN` (Cloudflare API tokens)
+- `FIREBASE_SERVICE_ACCOUNT_KEY` (GCP service account JSON → base64)
 
 ## Troubleshooting
 
-### Build Fails
+### "cp: cannot stat '..//.well-known': No such file or directory"
+Non-critical warning. Create `.well-known/.gitkeep` if needed for domain verification.
 
-```bash
-# Clear cache and rebuild
-rm -rf docs/.vitepress/dist docs/.vitepress/cache
-npm run docs:build
-```
+### "Failed to automatically retrieve account IDs"
+Wrangler needs `CLOUDFLARE_ACCOUNT_ID` env var. Add to GitHub secrets and workflow.
 
-### Dev Server Won't Start
+### Build succeeds but deployment fails
+Check deployment provider secrets are set correctly. Review logs for auth errors.
 
-```bash
-# Check for port conflicts
-lsof -i :5173
+### Styles not loading
+- Check `basePath` in `app.config.ts` matches `site_url` pathname
+- Verify font files in `public/fonts/` or proper CDN URLs
+- Clear browser cache
 
-# Kill conflicting process or use different port
-npm run docs:dev -- --port 5174
-```
+## Development Notes
 
-### Broken Links
-
-```bash
-# Check all markdown links
-npx vitepress check-links docs
-```
-
-## Contributing
-
-1. Create a feature branch
-2. Make changes following this guide
-3. Test locally with `npm run docs:dev`
-4. Build to verify: `npm run docs:build`
-5. Commit with clear message
-6. Push and create pull request
-
-## License
-
-MIT License - see LICENSE file for details
+- Vinxi uses 3 routers: `ssr`, `client`, `server-fns`
+- Nitro preset `github_pages` generates static site with proper routing
+- Solidbase theme wraps SolidStart config via `createWithSolidBase()`
+- Route metadata parsed from YAML front matter at build time
+- Base path auto-set from `site_url` in production, `/` in dev

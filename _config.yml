@@ -45,6 +45,7 @@ include:
   - index.md
   - README.md
   - README.ko.md
+  - docs.md
 
 # Theme settings
 theme_upstream: 'https://github.com/nikescar/mdx-sitegen-solidbase'
@@ -53,7 +54,7 @@ theme_config:
     gitHub: 'https://github.com/dure-one/dure.app'
   nav:
     Home: /
-    Docs: https://dure.one/docs
+    Docs: /docs
     Readme: /readme
   sidebar:
     - Home:
@@ -96,7 +97,7 @@ locales:
         - text: "홈"
           link: "/"
         - text: "문서"
-          link: "https://dure.one/docs"
+          link: "/docs"
         - text: "리드미"
           link: "/readme.ko"
       sidebar:

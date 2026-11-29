@@ -53,15 +53,13 @@ theme_config:
     gitHub: 'https://github.com/dure-one/dure.app'
   nav:
     Home: /
-    English: /readme
-    한국어: /readme.ko
+    Docs: https://dure.one/docs
+    Readme: /readme
   sidebar:
     - Home:
       - Home: []
-    - English:
-      - English: []
-    - 한국어:
-      - 한국어: []
+    - Readme:
+      - Readme: []
 
 # gitHub pages deployment(gh-pages.publish) settings # https://github.com/new
 # 1. Create a GitHub repository
@@ -89,5 +87,25 @@ deployment: # https://developers.cloudflare.com/pages/how-to/use-direct-upload-w
   project: 'dure-app'
   cloudflare_pages_token: ${{ secrets.CLOUDFLARE_PAGES_TOKEN }}
 
-# Removed locale-specific configuration
+locales:
+  ko:
+    label: "한국어"
+    link: "/readme.ko"
+    themeConfig:
+      nav:
+        - text: "홈"
+          link: "/"
+        - text: "문서"
+          link: "https://dure.one/docs"
+        - text: "리드미"
+          link: "/readme.ko"
+      sidebar:
+        "/":
+          - title: "홈"
+            collapsed: false
+            items: []
+        "/readme.ko":
+          - title: "리드미"
+            collapsed: false
+            items: []
 

@@ -1,6 +1,6 @@
 # 두레 생태계
 
-🌐 **Languages:** [English](/readme) | [한국어](/readme.ko)
+🌐 **Languages:** [English](README.md) | [한국어](README.ko.md)
 
 사업자와 고객을 연결하는 통합 서비스 생태계
 
@@ -13,32 +13,6 @@
 | **두레응답기** | SMS 자동응답기 | [responder.dure.app](https://responder.dure.app) |
 | **두레시장** | 고객용 쇼핑 클라이언트 | [sijang.dure.app](https://sijang.dure.app) |
 | **두레마이카트** | 쇼핑몰 솔루션 플랫폼 | [mycart.dure.app](https://mycart.dure.app) |
-
-## 다운로드
-
-### 두레인스톨러
-
-| 아키텍처 | Windows | MacOS | Linux | Android |
-|:--------|:-------:|:-----:|:-----:|:-------:|
-| X86_64(AMD64) | [GUI](https://github.com/dure-one/dure-installer/releases/latest/download/dure-installer-x86_64.exe) | [GUI](https://github.com/dure-one/dure-installer/releases/latest/download/dure-installer-x86_64-apple-darwin.tar.gz) | [GUI](https://github.com/dure-one/dure-installer/releases/latest/download/dure-installer-x86_64-unknown-linux-musl.tar.gz) | [APK](https://github.com/dure-one/dure-installer/releases/latest/download/dure-installer-all-signed.apk) |
-| I686(x86) | [GUI](https://github.com/dure-one/dure-installer/releases/latest/download/dure-installer-i686.exe) | - | - | - |
-| AARCH64(ARM64) | [GUI](https://github.com/dure-one/dure-installer/releases/latest/download/dure-installer-aarch64.exe) | [GUI](https://github.com/dure-one/dure-installer/releases/latest/download/dure-installer-aarch64-apple-darwin.tar.gz) | [GUI](https://github.com/dure-one/dure-installer/releases/latest/download/dure-installer-aarch64-linux-android.tar.gz) | [APK](https://github.com/dure-one/dure-installer/releases/latest/download/dure-installer-all-signed.apk) |
-
-### 두레응답기
-
-| 아키텍처 | Windows | MacOS | Linux | Android |
-|:--------|:-------:|:-----:|:-----:|:-------:|
-| X86_64(AMD64) | [GUI](https://github.com/dure-one/dure-responder/releases/latest/download/dure-responder-x86_64.exe) | [GUI](https://github.com/dure-one/dure-responder/releases/latest/download/dure-responder-x86_64-apple-darwin.tar.gz) | [GUI](https://github.com/dure-one/dure-responder/releases/latest/download/dure-responder-x86_64-unknown-linux-musl.tar.gz) | [APK](https://github.com/dure-one/dure-responder/releases/latest/download/dure-responder-all-signed.apk) |
-| I686(x86) | [GUI](https://github.com/dure-one/dure-responder/releases/latest/download/dure-responder-i686.exe) | - | - | - |
-| AARCH64(ARM64) | [GUI](https://github.com/dure-one/dure-responder/releases/latest/download/dure-responder-aarch64.exe) | [GUI](https://github.com/dure-one/dure-responder/releases/latest/download/dure-responder-aarch64-apple-darwin.tar.gz) | [GUI](https://github.com/dure-one/dure-responder/releases/latest/download/dure-responder-aarch64-linux-android.tar.gz) | [APK](https://github.com/dure-one/dure-responder/releases/latest/download/dure-responder-all-signed.apk) |
-
-### 두레시장
-
-| 아키텍처 | Windows | MacOS | Linux | Android |
-|:--------|:-------:|:-----:|:-----:|:-------:|
-| X86_64(AMD64) | [GUI](https://github.com/dure-one/dure-sijang/releases/latest/download/dure-sijang-x86_64.exe) | [GUI](https://github.com/dure-one/dure-sijang/releases/latest/download/dure-sijang-x86_64-apple-darwin.tar.gz) | [GUI](https://github.com/dure-one/dure-sijang/releases/latest/download/dure-sijang-x86_64-unknown-linux-musl.tar.gz) | [APK](https://github.com/dure-one/dure-sijang/releases/latest/download/dure-sijang-all-signed.apk) |
-| I686(x86) | [GUI](https://github.com/dure-one/dure-sijang/releases/latest/download/dure-sijang-i686.exe) | - | - | - |
-| AARCH64(ARM64) | [GUI](https://github.com/dure-one/dure-sijang/releases/latest/download/dure-sijang-aarch64.exe) | [GUI](https://github.com/dure-one/dure-sijang/releases/latest/download/dure-sijang-aarch64-apple-darwin.tar.gz) | [GUI](https://github.com/dure-one/dure-sijang/releases/latest/download/dure-sijang-aarch64-linux-android.tar.gz) | [APK](https://github.com/dure-one/dure-sijang/releases/latest/download/dure-sijang-all-signed.apk) |
 
 ## 시스템 흐름
 

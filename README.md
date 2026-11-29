@@ -1,6 +1,6 @@
 # Dure Ecosystem
 
-🌐 **Languages:** [English](README.md) | [한국어](README.ko.md)
+🌐 **Languages:** [English](readme) | [한국어](readme.ko)
 
 Business ecosystem connecting merchants and customers through integrated services.
 

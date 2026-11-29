@@ -1,6 +1,6 @@
 # 두레 생태계
 
-🌐 **Languages:** [English](README.md) | [한국어](README.ko.md)
+🌐 **Languages:** [English](readme) | [한국어](readme.ko)
 
 사업자와 고객을 연결하는 통합 서비스 생태계
 

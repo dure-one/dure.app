@@ -45,9 +45,9 @@ include:
   - index.md
   - README.md
   - README.ko.md
-  - docs.md
-  - readme
-  - readme.ko
+  # - docs.md
+  # - readme
+  # - readme.ko
 
 # Theme settings
 theme_upstream: 'https://github.com/nikescar/mdx-sitegen-solidbase'
@@ -56,7 +56,6 @@ theme_config:
     gitHub: 'https://github.com/dure-one/dure.app'
   nav:
     Home: /
-    Docs: 'https://dure.one/docs'
   sidebar:
     - Home:
       - Home: []
@@ -90,15 +89,13 @@ deployment: # https://developers.cloudflare.com/pages/how-to/use-direct-upload-w
 locales:
   ko:
     label: "한국어"
-    link: "/"
+    link: "/README.ko"
     themeConfig:
       nav:
         - text: "홈"
           link: "/README.ko"
-        - text: "문서"
-          link: "https://dure.one/docs"
       sidebar:
-        "/":
+        "/README.ko":
           - title: "홈"
             collapsed: false
             items: []

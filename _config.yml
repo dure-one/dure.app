@@ -56,7 +56,7 @@ theme_config:
     gitHub: 'https://github.com/dure-one/dure.app'
   nav:
     Home: /
-    Docs: /docs
+    Docs: 'https://dure.one/docs'
   sidebar:
     - Home:
       - Home: []
@@ -90,13 +90,13 @@ deployment: # https://developers.cloudflare.com/pages/how-to/use-direct-upload-w
 locales:
   ko:
     label: "한국어"
-    link: "/readme.ko"
+    link: "/"
     themeConfig:
       nav:
         - text: "홈"
-          link: "/"
+          link: "/README.ko"
         - text: "문서"
-          link: "/docs"
+          link: "https://dure.one/docs"
       sidebar:
         "/":
           - title: "홈"
